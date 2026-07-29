@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Place one name per box on the WenShu blessing form and print it."
+    />
+    <title>WenShu</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>WenShu</h1>
+      <p>Paste names, one per line, and prepare your blessing form.</p>
+    </header>
+
+    <main class="workspace">
+      <aside class="editor" aria-label="Name editor">
+        <div class="field-heading">
+          <div>
+            <label for="namesInput">Names</label>
+            <p>One name per line</p>
+          </div>
+          <span id="nameCount" aria-live="polite">0 names</span>
+        </div>
+
+        <textarea
+          id="namesInput"
+          spellcheck="false"
+          placeholder="王小明&#10;陈美玲&#10;李伟强"
+          aria-describedby="inputHelp"
+        ></textarea>
+        <p id="inputHelp" class="input-help">
+          Empty lines are ignored. Extra names continue on a new page.
+        </p>
+
+        <div id="overflowNotice" class="overflow-notice" hidden></div>
+
+        <div class="button-row">
+          <button id="sampleButton" class="button secondary" type="button">
+            Load sample
+          </button>
+          <button id="clearButton" class="button secondary" type="button">
+            Clear
+          </button>
+        </div>
+
+        <div class="font-control">
+          <div class="control-label">
+            <label for="fontSize">Font size</label>
+            <output id="fontSizeValue" for="fontSize">32px</output>
+          </div>
+          <input id="fontSize" type="range" min="18" max="44" value="32" />
+        </div>
+
+        <div class="capacity">
+          <span>48 names per page</span>
+          <span>4 columns × 12 rows</span>
+        </div>
+
+        <button id="printButton" class="button primary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z" />
+          </svg>
+          Print
+        </button>
+      </aside>
+
+      <section class="preview-area" aria-label="Print preview">
+        <div class="preview-toolbar">
+          <div>
+            <h2>Print preview</h2>
+            <p id="previewSummary">Ready for names</p>
+          </div>
+          <nav class="page-nav" aria-label="Preview pages">
+            <button id="previousPage" type="button" aria-label="Previous page">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <span>Page <strong id="currentPage">1</strong> / <span id="pageTotal">1</span></span>
+            <button id="nextPage" type="button" aria-label="Next page">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </nav>
+        </div>
+
+        <div class="preview-stage">
+          <div id="canvasMount" class="canvas-mount" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="printPages" class="print-pages" aria-hidden="true"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
