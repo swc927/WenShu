@@ -15,3 +15,7 @@ python3 -m http.server 4173
 ```
 
 Then visit `http://localhost:4173`.
+
+## Tool update
+
+Restore the deployed double-sided print layout and count repeated input lines before printing.

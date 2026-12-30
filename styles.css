@@ -230,6 +230,14 @@ button {
   box-shadow: 0 10px 22px rgba(32, 36, 43, 0.2);
 }
 
+.print-help {
+  margin: 9px 2px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+}
+
 .button.primary svg {
   width: 20px;
   height: 20px;
@@ -333,6 +341,10 @@ button {
   height: auto;
   background: #f2a7c3;
   box-shadow: 0 16px 44px rgba(40, 30, 33, 0.2);
+}
+
+.blank-back-canvas {
+  background: #f2a7c3;
 }
 
 .print-pages {
